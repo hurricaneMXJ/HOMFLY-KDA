@@ -1,0 +1,83 @@
+{
+  "estimators": {
+    "RF": {
+      "n_estimators": 1000,
+      "max_depth": 8,
+      "min_samples_split": 4,
+      "min_samples_leaf": 1,
+      "max_features": "sqrt",
+      "random_state": 42,
+      "n_jobs": 1
+    },
+    "GBDT": {
+      "n_estimators": 1000,
+      "max_depth": 7,
+      "min_samples_split": 5,
+      "subsample": 0.8,
+      "learning_rate": 0.002,
+      "random_state": 42
+    }
+  },
+  "modes": {
+    "A12": [
+      "A12"
+    ],
+    "H45": [
+      "H45"
+    ],
+    "H45_A12": [
+      "H45",
+      "A12"
+    ],
+    "A9": [
+      "A9"
+    ],
+    "H45_A9": [
+      "H45",
+      "A9"
+    ],
+    "C3": [
+      "C3"
+    ],
+    "M12_A12": [
+      "M12",
+      "A12"
+    ]
+  },
+  "definitions": {
+    "H45": "1/(abs(mean per-direction normalized P)+1e-4); no zero-crossing replacement.",
+    "A12": [
+      "resolution",
+      "Rvalue",
+      "sec_type",
+      "phi",
+      "psi",
+      "area",
+      "heavy_atom_counts",
+      "occupancy_values",
+      "packing_density1",
+      "packing_density2",
+      "packing_density3",
+      "res_id"
+    ],
+    "A9": [
+      "sec_type",
+      "phi",
+      "psi",
+      "area",
+      "heavy_atom_counts",
+      "packing_density1",
+      "packing_density2",
+      "packing_density3",
+      "res_id"
+    ],
+    "C3": [
+      "resolution",
+      "Rvalue",
+      "occupancy_values"
+    ],
+    "M12": "Kij=exp(-a*distance**r), solve(K,ones); full unified geometry, then select target rows. Controlled descriptor comparison, not original complete method."
+  },
+  "preprocessing": "Shared targets and legacy numeric category encoding, missing-angle sentinel 360, no scaling/imputation or target scaling. B-factor excluded from input columns. Corrected structural column chain order for 2COV and 4G7X.",
+  "evaluation": "Protein-level development cross-validation is performed separately within each selected dataset (347, Small, Medium or Large), using LOPO or ten-fold splits. Within each dataset and scheme, all feature configurations share identical protein splits; each estimator uses fixed hyperparameters across feature configurations. These experiments do not use a separate external test set."
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "master_seed": 42,
+  "successful_projections": 200,
+  "max_attempts": 220,
+  "max_states": 65536,
+  "projection_timeout_seconds": 60,
+  "invocation_timeout_seconds": 600,
+  "checkpoint_every_attempts": 20,
+  "geometry_tolerance": 1e-10,
+  "alpha": "0.1",
+  "z": "10",
+  "epsilon": "0.0001",
+  "inner_start_A": "4",
+  "shell_width_A": "1",
+  "step_A": "0.25",
+  "scale_count": 45,
+  "shell_membership": "inner <= distance < outer; center always retained",
+  "component_order": "source geometry index order; no randomized traversal",
+  "failure_policy": "Only geometric degeneracy consumes a replacement direction. Timeout, resource limit or evaluation error blocks the task at the same direction. Never fill failures with zero or average a partial result.",
+  "cache_policy": "SQLite transaction every 20 attempts, at completion, handled pause or failure; SHA256 checked compressed JSON; reject changed inputs, parameters, code or numerical environment. One writer per protein.",
+  "state_budget_meaning": "Existing kernel preflights the full binary bound 2^crossings against 65536; this is a conservative bound, not a measured RAM limit."
+}
